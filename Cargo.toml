@@ -1,0 +1,25 @@
+[package]
+name = "musb-readconf-sifli"
+version = "0.0.0"
+edition = "2021"
+license = "APACHE-2.0"
+
+[dependencies]
+# DO NOT enable `usb` feature in sifli-hal
+sifli-hal = { git = "https://github.com/OpenSiFli/sifli-rs/", features = ["sf32lb52x", "defmt", "unstable-pac"] }
+musb-readconf = { version = "0.0.9" } # , git = "https://github.com/decaday/musb"
+
+
+cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
+cortex-m-rt = { version = "0.7.3", features = ["set-sp", "set-vtor"] }
+cortex-m-semihosting = { version = "0.5" }
+panic-probe = { version = "1", features = ["print-defmt"] }
+# panic-halt = "*"
+
+embassy-sync = { version = "0.7.2", features = ["defmt"] }
+embassy-executor = { version = "0.9", features = ["arch-cortex-m", "executor-thread", "defmt"] }
+embassy-time = { version = "0.5.0", features = ["defmt", "defmt-timestamp-uptime", "tick-hz-32_768"] }
+embassy-futures = "0.1.2"
+
+defmt = "1"
+defmt-rtt = "1"

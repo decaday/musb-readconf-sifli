@@ -1,0 +1,11 @@
+[target.thumbv8m.main-none-eabihf]
+
+runner = 'sftool -c SF32LB52 --port <YOUR_PORT_HERE> write_flash ftab.bin@0x12000000'
+# runner = 'probe-rs attach --chip SF32LB52'
+# probe-rs attach --chip SF32LB52 target\thumbv8m.main-none-eabihf\debug\musb-readconf-sifli
+
+[build]
+target = "thumbv8m.main-none-eabihf"
+
+[env]
+DEFMT_LOG = "trace"
